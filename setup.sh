@@ -3,6 +3,7 @@
 if command -v apt; then
   sudo apt-add-repository ppa:swi-prolog/stable
   sudo apt update
+  apt list -a swi-prolog
   sudo apt install libwebkit2gtk-4.1-dev \
     build-essential \
     curl \
@@ -12,7 +13,7 @@ if command -v apt; then
     libssl-dev \
     libayatana-appindicator3-dev \
     librsvg2-dev \
-    swi-prolog=10.0.2-*
+    swi-prolog=11.0.3-*
 elif command -v brew; then
   brew install swi-prolog
 else
@@ -32,7 +33,7 @@ libswipl_dir=${libswipl_dir:-$(ldconfig -p | grep libswipl | sed 's/^.*=> //' | 
 libswipl_dir=${libswipl_dir:-$(pkg-config --libs-only-L swipl | tr -d ' ' | sed 's/-L//')}
 
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-  copy-lib "$libswipl_dir" libswipl.so.10
+  copy-lib "$libswipl_dir" libswipl.so.11
 elif [[ "$OSTYPE" == "darwin"* ]]; then
-  copy-lib "$libswipl_dir" libswipl.10.dylib
+  copy-lib "$libswipl_dir" libswipl.11.dylib
 fi
