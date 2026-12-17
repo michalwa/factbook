@@ -3,6 +3,7 @@
 if command -v apt; then
   sudo apt-add-repository ppa:swi-prolog/stable
   sudo apt update
+  apt list -a swi-prolog
   sudo apt install libwebkit2gtk-4.1-dev \
     build-essential \
     curl \
