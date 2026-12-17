@@ -71,7 +71,7 @@ Install `swi-prolog` using a package manager, specifying the exact version `11.0
 pkg-config --modversion swipl  # must be 11.0.3 or higher
 ```
 
-More often than not, the shared library `libswipl.so.10` is placed in a location missing from `LD_LIBRARY_PATH`. The project uses a [suite of crates](https://github.com/terminusdb-labs/swipl-rs/tree/master/swipl-fli) to help with the general awkwardness of linking against `libswipl`. `swipl-info` finds `libswipl` at build time and solves compile-time linking, but does not provide a way to embed the library path into executables. This means you may need to proxy some `cargo` commands via `cargo-swipl`:
+More often than not, the shared library `libswipl.so.11` is placed in a location missing from `LD_LIBRARY_PATH`. The project uses a [suite of crates](https://github.com/terminusdb-labs/swipl-rs/tree/master/swipl-fli) to help with the general awkwardness of linking against `libswipl`. `swipl-info` finds `libswipl` at build time and solves compile-time linking, but does not provide a way to embed the library path into executables. This means you may need to proxy some `cargo` commands via `cargo-swipl`:
 
 ```shell
 cargo install cargo-swipl
@@ -113,7 +113,7 @@ If you want to produce bundles locally, remove the `--no-bundle` flag and includ
 pnpm tauri build --config src-tauri/tauri.<platform>.release.conf.json
 ```
 
-Note however that generating proper portable bundles requires importing shared libraries into the `libs` directory. `setup.sh` does this by first installing `swi-prolog` as a system dependency, then attempting to locate and copy `libswipl.so.10` (or `libswipl.10.dylib` on Mac) into the `libs` directory. `setup.ps1` downloads and extracts `libswipl.dll` from the Windows installer. Automating the system-wide installation on Windows does not seem possible.
+Note however that generating proper portable bundles requires importing shared libraries into the `libs` directory. `setup.sh` does this by first installing `swi-prolog` as a system dependency, then attempting to locate and copy `libswipl.so.11` (or `libswipl.11.dylib` on Mac) into the `libs` directory. `setup.ps1` downloads and extracts `libswipl.dll` from the Windows installer. Automating the system-wide installation on Windows does not seem possible.
 
 ### Style
 
