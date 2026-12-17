@@ -29,7 +29,8 @@ export default function createEntryList() {
         <TransitionGroup>
           <Key each={props.entries} by={uniqueId}>
             {(entry) => {
-              const [prevId, nextId] = physicalNeighborIds()?.get(entry().id) ?? [];
+              const [prevId, nextId] =
+                physicalNeighborIds()?.get(entry().id) ?? [];
 
               return (
                 <Entry
